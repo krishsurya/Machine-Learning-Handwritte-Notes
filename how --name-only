@@ -1,0 +1,35 @@
+[33mcommit 1fee166bc36478ad65bdcbc9f0716b9c7dc39bee[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: Chandana HR <77909453+ChandanaHR@users.noreply.github.com>
+Date:   Mon Nov 2 12:19:31 2026 +0530
+
+    Update Config.txt
+
+[1mdiff --git a/Config.txt b/Config.txt[m
+[1mindex d690e34..1b5ce05 100644[m
+[1m--- a/Config.txt[m
+[1m+++ b/Config.txt[m
+[36m@@ -15,3 +15,24 @@[m [mc) The CorsRegistry registry parameter lets you register CORS rules for URL path[m
+     registry.addMapping("/api/**"): This specifies which backend URL paths should use these CORS rules.[m
+     /api/auth/login	Yes[m
+     /api/auth/register	Yes                  Cors rules applied[m
+[32m+[m
+[32m+[m
+[32m+[m[32mSecurityConfig[m
+[32m+[m[32mYour SecurityFilterChain defines:[m
+[32m+[m[32m- Which APIs are publicly accessible.[m
+[32m+[m[32m- Which APIs require authentication.[m
+[32m+[m[32m- Which APIs require specific roles.[m
+[32m+[m[32m- How Spring Security manages sessions.[m
+[32m+[m[32m- Where your JWT filter executes in the security filter chain.[m
+[32m+[m[32mAPI	Purpose	Access[m
+[32m+[m[32m/api/auth/register	Register user	Public[m
+[32m+[m[32m/api/auth/login	Login user	Public[m
+[32m+[m[32m/api/recruiter/dashboard	Recruiter dashboard	RECRUITER[m
+[32m+[m[32m/api/admin/users	Manage users	ADMIN[m
+[32m+[m[32m/api/candidate/profile	Candidate profile	Authenticated user[m
+[32m+[m[32mYour security configuration decides who can access these APIs.[m
+[32m+[m
+[32m+[m[32m@Bean[m
+[32m+[m[32mpublic SecurityFilterChain filterChain(HttpSecurity http) throws Exception {[m
+[32m+[m[32m   Here, Spring creates a SecurityFilterChain object and uses it to apply security rules to incoming HTTP requests.[m
+[32m+[m[32m    HttpSecurity is an object that allows us to configure web security.[m
